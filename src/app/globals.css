@@ -1,0 +1,104 @@
+/* app/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background:       220 14% 96%;
+    --foreground:       220 16% 14%;
+    --card:             0 0% 100%;
+    --card-foreground:  220 16% 14%;
+    --popover:          0 0% 100%;
+    --popover-foreground: 220 16% 14%;
+    --sidebar-bg:       222 20% 16%;
+    --sidebar-text:     220 12% 60%;
+    --sidebar-text-active: 0 0% 96%;
+    --sidebar-accent:   173 52% 42%;
+    --sidebar-border:   222 16% 22%;
+    --primary:          173 52% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:        220 14% 93%;
+    --secondary-foreground: 220 14% 30%;
+    --muted:            220 12% 93%;
+    --muted-foreground: 220 10% 52%;
+    --accent:           173 52% 42%;
+    --accent-foreground: 0 0% 100%;
+    --success:          142 60% 34%;
+    --success-bg:       142 44% 93%;
+    --warning:          38 88% 44%;
+    --warning-bg:       40 76% 93%;
+    --destructive:      0 68% 50%;
+    --destructive-bg:   0 55% 94%;
+    --flagged:          24 86% 48%;
+    --flagged-bg:       24 76% 94%;
+    --border:           220 14% 89%;
+    --input:            220 14% 89%;
+    --ring:             173 52% 42%;
+    --radius:           0.5rem;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', 'Fira Code', monospace;
+  }
+  .dark {
+    --background:       222 20% 10%;
+    --foreground:       220 12% 88%;
+    --card:             222 18% 14%;
+    --card-foreground:  220 12% 88%;
+    --sidebar-bg:       222 22% 8%;
+    --sidebar-border:   222 16% 16%;
+    --border:           220 14% 22%;
+    --muted:            220 14% 18%;
+    --muted-foreground: 220 10% 52%;
+    --secondary:        220 14% 18%;
+    --secondary-foreground: 220 10% 70%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  html { font-family: var(--font-sans); scrollbar-gutter: stable; }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1 { @apply text-lg font-semibold tracking-tight leading-tight; }
+  h2 { @apply text-sm font-semibold tracking-tight; }
+  h3 { @apply text-sm font-medium; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+}
+
+@layer utilities {
+  .sidebar-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
+           transition-colors duration-75 cursor-pointer select-none;
+    color: hsl(var(--sidebar-text));
+  }
+  .sidebar-item:hover { background: hsl(222 16% 22%); color: hsl(var(--sidebar-text-active)); }
+  .sidebar-item.active { background: hsl(173 52% 42% / 0.12); color: hsl(var(--sidebar-text-active)); }
+  .sidebar-item.active .sidebar-icon { color: hsl(var(--sidebar-accent)); }
+
+  .tap-target    { min-height: 44px; min-width: 44px; }
+  .tap-target-sm { min-height: 36px; min-width: 36px; }
+
+  /* Badges — rounded-md, not pill */
+  .badge-completed   { @apply bg-[hsl(var(--success-bg))]     text-[hsl(var(--success))]            text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-flagged     { @apply bg-[hsl(var(--flagged-bg))]     text-[hsl(var(--flagged))]            text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-in-progress { @apply bg-[hsl(var(--warning-bg))]     text-[hsl(var(--warning))]            text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-pending     { @apply bg-[hsl(var(--muted))]          text-[hsl(var(--muted-foreground))]   text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-not-started { @apply bg-[hsl(var(--muted))]          text-[hsl(var(--muted-foreground))]   text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-scheduled   { @apply bg-blue-50 text-blue-700                                               text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+  .badge-cancelled   { @apply bg-[hsl(var(--destructive-bg))] text-[hsl(var(--destructive))]        text-xs font-medium px-2 py-0.5 rounded-md whitespace-nowrap; }
+
+  /* Page layout rhythm */
+  .page-x   { @apply px-4 lg:px-6; }
+  .page-top { @apply pt-5; }
+
+  /* Live/active pulse dot */
+  .pulse-dot { @apply relative flex w-2.5 h-2.5 shrink-0; }
+  .pulse-dot::before { content: ''; @apply absolute inset-0 rounded-full animate-ping opacity-40; background: hsl(var(--warning)); }
+  .pulse-dot::after  { content: ''; @apply absolute inset-0 rounded-full; background: hsl(var(--warning)); }
+}
